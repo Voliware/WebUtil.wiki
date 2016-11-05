@@ -35,4 +35,4 @@ A few array functions are also attached to the global `Array` object
 * `Array.max` - returns the maximum number found in an array
 
 ### Object.assign
-A shim for ES6 Object.assign, which `Babel` does not seem to transpile down.
+A shim for ES6 `Object.assign`, as `Babel` does not seem to transpile it.

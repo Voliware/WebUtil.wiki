@@ -2,7 +2,19 @@
 `Util` is both a class and a set of global functions that provide some simple utility.
 
 ### Util.each
-Util.each is a static function that emulates `jQuery`'s `$.each` function, and follows the same pattern. It will not loop through `jQuery` objects exactly the same as the native `jQuery` `$.each` function, however.
+`Util.each` is a static function that emulates `jQuery`'s `$.each` function, and follows the same pattern. It will not loop through `jQuery` objects exactly the same as the native `jQuery` `$.each` function, however.
+
+#### Example
+```js
+var obj = {
+   name : 'Bob',
+   age : 40
+}
+Util.each(obj, function(i, e){
+    console.log(i); // name
+    console.log(e); // 'Bob'
+});
+```
 
 ### Helpers
 The following self-explanatory helper functions are attached to the `window` if they are not already defined.

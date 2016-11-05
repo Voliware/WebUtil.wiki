@@ -1,9 +1,51 @@
+# Static Functions
+`$Util` provides two static functions 
+
+## jQuerify
+This powerful function is at the heart of the [Template](https://github.com/Voliware/Template) library, but can be used elsewhere. When an object is passed to `$Util.jQuerify`, it will add all `jQuery` functions to that object, but each function call will be applied to the `$wrapper` property of that object. In that way, an object may "inhert" `jQuery` while still being able to chain its own native functions with the inherited ones.
+
+### Example
+```js
+class Foo {
+
+   constructor(){
+       this.$wrapper = $('<div></div>');
+       $Util.jQuerify(this);
+       return this;
+   }
+
+   doSomething(){
+       console.log("I am useful");
+       return this;
+    }
+}
+
+var foo = new Foo();
+foo.appendTo('body').doSomething().fadeOut();
+```
+
+## Opts
+`$Util.opts` is a convenience function to make providing class defaults that can be overwritten by `options` easy. It is simply a wrapper for `jQuery`'s `extend` and always uses deep cloning.
+
+### Example
+```js
+class Foo { 
+   
+   constructor(options){
+      var defaults = {
+          name : "Foo"
+      }
+      // this.settings = $.extend(true, defaults, options);
+      this.settings = $Util.opts(defaults, options);
+   }
+}
+```
+
 # jQuery Extensions
 `$Util` provides a handful of `jQuery` extensions used throughout the [Template](https://github.com/Voliware/Template) library.
 
 ## Populate All The Things
-
-$Util adds some simple extensions to `jQuery`. One of the most powerful is `$.fn.populate`. It appropriately populates every common HTML element that has a `name` or `data-name` attribute (you should use `data-name` when `name` is improper syntax). 
+`$.fn.populate` appropriately populates every common HTML element that has a `name` or `data-name` attribute (you should use `data-name` when `name` is improper syntax). 
 
 ### Example
 
@@ -39,6 +81,13 @@ $Util.populate.hidden = function(data){
 `$.fn.populateChildren` can take an object of data and find each HTML child element to populate automatically. It will match the data object's keys with `name` or `data-name` attributes, and populate those elements with the data object's values. 
 
 ### Example
+```html
+<div id="user">
+   <input type="hidden" name="name"/>
+   <div data-name="status"></div>
+   <button type="button" name="active">ACTIVATE</button>
+</div>
+```
 ```js
 // each object property must match a 
 // [name] or [data-name] attribute 

@@ -1,5 +1,5 @@
 # More Than a Part-Time Job
-`Manager` is a complex class with a simple goal: given an object-of-objects, determine if the objects are **new, old,** or **no longer exist**. This object-of-objects typically comes from the backend, like a database, and can contain any assortment of data. `Manager` takes this data collection and compares it with its previous collection to determine if objects have been **added, removed,** or **updated**. 
+`Manager` is a complex class with a simple goal: given a collection objects, determine if the objects are **new, old,** or **no longer exist** when compared to the previous collection. This collection typically comes from the backend, like a database, and can contain any assortment of data. `Manager` takes this data collection and compares it with its previous collection to determine if objects have been **added, removed,** or **updated**. 
 
 The ability to manage individual objects is extremely useful when making the decision to update a view with new data. This is an alternative to destroying the view and internal data before each update. This benefits a user viewing the changing data objects - interactive elements won't show elasticity, and potentially slow table re-draws are avoided.
 
